@@ -1,0 +1,8 @@
+mediapipe==0.10.21
+opencv-python==4.11.0.86
+numpy==1.26.4
+scikit-learn==1.10.0
+pynput==1.8.2
+OneEuroFilter==0.2.1
+PyQt6==6.12.1
+tensorflow-cpu==2.19.1
