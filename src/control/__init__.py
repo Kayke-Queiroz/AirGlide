@@ -1,10 +1,10 @@
 """Subsistema de controle do sistema operacional (`src.control`).
 
-Exporta o motor completo do cursor `CursorEngine`, seus tipos de estado e
-telemetria (`CursorState`, `CursorFeedback`, `ROIConfig`) e o executor de
-atalhos `ShortcutExecutor`.
+Exporta o motor de cursor `CursorEngine`, seus tipos de estado e telemetria, e
+o executor de atalhos/comandos customizáveis `ActionRunner`.
 """
 
+from src.control.action_runner import ActionRunner, TriggeredAction
 from src.control.cursor_engine import (
     CursorEngine,
     CursorFeedback,
@@ -12,13 +12,13 @@ from src.control.cursor_engine import (
     ROIConfig,
     get_windows_screen_resolution,
 )
-from src.control.shortcut_executor import ShortcutExecutor
 
 __all__ = [
+    "ActionRunner",
     "CursorEngine",
     "CursorFeedback",
     "CursorState",
     "ROIConfig",
-    "ShortcutExecutor",
+    "TriggeredAction",
     "get_windows_screen_resolution",
 ]
