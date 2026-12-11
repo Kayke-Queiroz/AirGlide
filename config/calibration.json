@@ -1,33 +1,10 @@
 {
-  "version": "0.1.0",
-  "camera": {
-    "device_id": 0,
-    "width": 960,
-    "height": 540,
-    "fps_target": 30,
-    "mirror_horizontal": true
+  "roi": {
+    "x_min": 0.2,
+    "x_max": 0.8,
+    "y_min": 0.2,
+    "y_max": 0.8
   },
-  "mediapipe": {
-    "static_image_mode": false,
-    "max_num_hands": 1,
-    "min_detection_confidence": 0.7,
-    "min_tracking_confidence": 0.5
-  },
-  "active_roi": {
-    "x_min": 0.15,
-    "y_min": 0.15,
-    "x_max": 0.85,
-    "y_max": 0.85
-  },
-  "smoothing": {
-    "filter_type": "one_euro",
-    "min_cutoff": 1.0,
-    "beta": 0.007,
-    "d_cutoff": 1.0
-  },
-  "interaction": {
-    "pinch_threshold_norm": 0.05,
-    "click_cooldown_ms": 250,
-    "gesture_debounce_frames": 4
-  }
+  "pinch_threshold": 0.045,
+  "drag_hold_seconds": 0.35
 }
