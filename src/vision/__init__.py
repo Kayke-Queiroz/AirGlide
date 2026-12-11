@@ -1,20 +1,23 @@
 """Subsistema de visão computacional (`src.vision`).
 
-Responsável pela captura de quadros, detecção de mãos via MediaPipe e extração,
-pré-processamento e normalização geométrica dos 21 landmarks compatíveis com
-os classificadores de keypoints e histórico de trajetória.
+Exporta o rastreador `HandTracker`, a estrutura `HandFrameData` e o normalizador
+geométrico `LandmarkNormalizer`.
 """
 
-from src.vision.hand_tracker import (
-    HandDetectionResult,
-    HandTracker,
-    ensure_mediapipe_windows_short_path,
+from src.vision.normalizer import (
+    FEATURE_VECTOR_SIZE,
+    NUM_HAND_LANDMARKS,
+    REFERENCE_PALM_SCALE,
+    HandFrameData,
+    LandmarkNormalizer,
 )
-from src.vision.landmark_processor import LandmarkProcessor
+from src.vision.tracker import HandTracker
 
 __all__ = [
-    "HandDetectionResult",
+    "FEATURE_VECTOR_SIZE",
+    "NUM_HAND_LANDMARKS",
+    "REFERENCE_PALM_SCALE",
+    "HandFrameData",
     "HandTracker",
-    "LandmarkProcessor",
-    "ensure_mediapipe_windows_short_path",
+    "LandmarkNormalizer",
 ]

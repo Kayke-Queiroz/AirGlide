@@ -1,43 +1,29 @@
 {
-  "version": "0.1.0",
-  "profile": "default",
-  "static_gestures": {
-    "Open": {
-      "action": "idle",
-      "description": "Estado neutro / liberar clique ou arraste"
-    },
-    "Pointer": {
-      "action": "cursor_move",
-      "description": "Movimentação do cursor pelo dedo indicador"
-    },
-    "Close": {
-      "action": "left_click_or_drag",
-      "description": "Clique esquerdo ou segurar para arrastar"
-    },
-    "OK": {
-      "action": "toggle_virtual_keyboard",
-      "description": "Alternar visibilidade do teclado virtual swipe-to-type"
-    }
+  "alternar_teclado": {
+    "type": "mode_switch",
+    "target": "KEYBOARD",
+    "cooldown": 1.0
   },
-  "dynamic_gestures": {
-    "Clockwise": {
-      "action": "hotkey",
-      "keys": ["ctrl", "tab"],
-      "description": "Avançar aba ou próxima janela"
-    },
-    "Counter Clockwise": {
-      "action": "hotkey",
-      "keys": ["ctrl", "shift", "tab"],
-      "description": "Voltar aba anterior"
-    },
-    "Move": {
-      "action": "swipe_trace",
-      "description": "Trajetória contínua para gestos ou escrita swipe"
-    },
-    "Stop": {
-      "action": "none",
-      "description": "Sem movimento dinâmico ativo"
-    }
+  "print_tela": {
+    "type": "hotkey",
+    "keys": [
+      "win",
+      "shift",
+      "s"
+    ],
+    "cooldown": 1.5
   },
-  "custom_commands": {}
+  "fechar_aba": {
+    "type": "hotkey",
+    "keys": [
+      "ctrl",
+      "w"
+    ],
+    "cooldown": 1.0
+  },
+  "volume_mais": {
+    "type": "media",
+    "action": "volume_up",
+    "cooldown": 0.25
+  }
 }

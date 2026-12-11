@@ -1,11 +1,9 @@
-"""Subsistema de aprendizado e customização de gestos (`src.learning`).
+"""Subsistema de aprendizado dinâmico de gestos (`src.learning`).
 
-Permite ao usuário gravar novas amostras de gestos estáticos ou dinâmicos em
-tempo de execução e retreinar classificadores leves (`scikit-learn` / TFLite)
-sem necessidade de abrir notebooks externos.
+Exporta `DynamicGestureManager` para coleta em tempo real, persistência CSV e
+classificação incremental via `KNeighborsClassifier`.
 """
 
-from src.learning.dynamic_trainer import DynamicGestureTrainer
-from src.learning.gesture_recorder import GestureRecorder
+from src.learning.gesture_trainer import CSV_HEADER, DynamicGestureManager
 
-__all__ = ["GestureRecorder", "DynamicGestureTrainer"]
+__all__ = ["CSV_HEADER", "DynamicGestureManager"]

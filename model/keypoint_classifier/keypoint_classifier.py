@@ -10,9 +10,7 @@ class KeyPointClassifier(object):
         model_path='model/keypoint_classifier/keypoint_classifier.tflite',
         num_threads=1,
     ):
-        with open(model_path, 'rb') as f:
-            model_content = f.read()
-        self.interpreter = tf.lite.Interpreter(model_content=model_content,
+        self.interpreter = tf.lite.Interpreter(model_path=model_path,
                                                num_threads=num_threads)
 
         self.interpreter.allocate_tensors()
