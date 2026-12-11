@@ -9,6 +9,7 @@ pelos modelos existentes:
 from __future__ import annotations
 
 from collections import deque
+import itertools
 from typing import Sequence
 
 
@@ -31,7 +32,12 @@ class LandmarkProcessor:
         Returns:
             Lista de 21 pares `[x_px, y_px]` limitados às dimensões da imagem.
         """
-        raise NotImplementedError("Conversão de coordenadas será implementada na etapa de visão.")
+        pixel_points: list[list[int]] = []
+        for norm_x, norm_y in normalized_landmarks:
+            px = min(max(int(norm_x * image_width), 0), image_width - 1)
+            py = min(max(int(norm_y * image_height), 0), image_height - 1)
+            pixel_points.append([px, py])
+        return pixel_points
 
     @staticmethod
     def normalize_keypoints(landmark_list: Sequence[Sequence[int]]) -> list[float]:
@@ -46,7 +52,20 @@ class LandmarkProcessor:
         Returns:
             Vetor unidimensional com 42 valores float normalizados.
         """
-        raise NotImplementedError("Normalização de keypoints será implementada na etapa de visão.")
+        if not landmark_list:
+            return []
+
+        base_x, base_y = landmark_list[0][0], landmark_list[0][1]
+        relative_coords: list[float] = []
+        for point in landmark_list:
+            relative_coords.append(float(point[0] - base_x))
+            relative_coords.append(float(point[1] - base_y))
+
+        max_value = max(map(abs, relative_coords), default=0.0)
+        if max_value == 0.0:
+            return [0.0 for _ in relative_coords]
+
+        return [val / max_value for val in relative_coords]
 
     @staticmethod
     def normalize_point_history(
@@ -67,4 +86,19 @@ class LandmarkProcessor:
         Returns:
             Vetor unidimensional normalizado pelas dimensões do quadro.
         """
-        raise NotImplementedError("Normalização de histórico temporal será implementada na etapa de visão.")
+        if not point_history or image_width <= 0 or image_height <= 0:
+            return []
+
+        points = [list(pt) for pt in point_history]
+        base_x, base_y = points[0][0], points[0][1]
+
+        normalized: list[list[float]] = []
+        for pt in points:
+            normalized.append(
+                [
+                    (pt[0] - base_x) / float(image_width),
+                    (pt[1] - base_y) / float(image_height),
+                ]
+            )
+
+        return list(itertools.chain.from_iterable(normalized))

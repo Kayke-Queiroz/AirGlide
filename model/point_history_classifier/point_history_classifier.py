@@ -12,7 +12,9 @@ class PointHistoryClassifier(object):
         invalid_value=0,
         num_threads=1,
     ):
-        self.interpreter = tf.lite.Interpreter(model_path=model_path,
+        with open(model_path, 'rb') as f:
+            model_content = f.read()
+        self.interpreter = tf.lite.Interpreter(model_content=model_content,
                                                num_threads=num_threads)
 
         self.interpreter.allocate_tensors()
